@@ -93,17 +93,31 @@ footer{padding:34px 0 90px;color:var(--muted);border-top:1px solid var(--line)}
 
 <section id="account"><div class="wrap"><h2>Create your account</h2><p class="lead">Sign up free to request your demo, weekly website ranking and free website check.</p>
 <div class="grid">
-<div class="card"><h3>Sign up</h3><p><input id="su-name" placeholder="Business name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="su-email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="su-pass" type="password" placeholder="Create password" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"></p><button class="btn" onclick="signup()">Sign up free</button><p class="small" id="su-msg"></p></div>
-<div class="card"><h3>Log in</h3><p><input id="li-email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="li-pass" type="password" placeholder="Password" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"></p><button class="btn dark" onclick="login()">Log in</button><p class="small" id="li-msg"></p></div>
+<div class="card"><h3>Sign up</h3><p><input id="su-name" placeholder="Business name" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="su-email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="su-pass" type="password" placeholder="Create password" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"></p><button class="btn" onclick="signup()">Sign up free</button> <button class="btn light" onclick="googleLogin()">Continue with Google</button><p class="small" id="su-msg"></p></div>
+<div class="card"><h3>Log in</h3><p><input id="li-email" type="email" placeholder="Email" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"><input id="li-pass" type="password" placeholder="Password" style="width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px"></p><button class="btn dark" onclick="login()">Log in</button> <button class="btn light" onclick="googleLogin()">Continue with Google</button><p class="small" id="li-msg"></p></div>
 </div></div></section>
-<script>
-function signup(){var n=document.getElementById('su-name').value,e=document.getElementById('su-email').value;if(!n||!e){document.getElementById('su-msg').textContent='Please write business name and email.';return;}localStorage.setItem('ws_user',JSON.stringify({name:n,email:e}));document.getElementById('su-msg').textContent='Account created on this device. Welcome, '+n+'! We will email your free demo.';window.location='mailto:naveedmalik5245@gmail.com?subject='+encodeURIComponent('New Website Studio signup: '+n)+'&body='+encodeURIComponent('Business: '+n+'\nEmail: '+e+'\nPlease make my free demo.');}
-function login(){var e=document.getElementById('li-email').value,u=JSON.parse(localStorage.getItem('ws_user')||'null');document.getElementById('li-msg').textContent=(u&&u.email===e)?('Welcome back, '+u.name+'!'):'No account found on this device. Please sign up first.';}
-</script>
+
 
 <section><div class="wrap"><div class="cta"><h2>Want a free demo for your business?</h2><p>Send me your website link today. I will show you exactly what is wrong — and how your new homepage could look — before you spend anything.</p><a class="btn" href="mailto:naveedmalik5245@gmail.com?subject=Free%20website%20demo%20for%20my%20business&body=Hello%20Website%20Studio%2C%0A%0AMy%20business%20name%3A%0AMy%20current%20website%3A%0A%0APlease%20make%20my%20free%20demo.">Email Website Studio — naveedmalik5245@gmail.com</a></div></div></section>
 </main>
 <footer><div class="wrap">© Website Studio — Website design for restaurants, hotels and small businesses. Demo pages shown are sample redesigns; photos can be replaced with your own.</div></footer>
 <div class="sticky"><a class="btn dark" href="#work">See demos</a><a class="btn" href="mailto:naveedmalik5245@gmail.com?subject=Free%20website%20demo%20for%20my%20business">Free demo</a></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const sb=window.supabase.createClient('https://xjvyqnypgkjvntcsiwqz.supabase.co','sb_publishable_pRLN9C-YtjVhIBC2GTpnfw_wycjxNUh');
+const blocked=['tempmail.com','temp-mail.org','10minutemail.com','guerrillamail.com','mailinator.com','yopmail.com','throwawaymail.com','fakeinbox.com','getnada.com','sharklasers.com'];
+function realEmail(e){const d=(e.split('@')[1]||'').toLowerCase();return e.includes('@')&&d.includes('.')&&!blocked.includes(d);}
+async function signup(){const n=document.getElementById('su-name').value,e=document.getElementById('su-email').value,p=document.getElementById('su-pass').value,m=document.getElementById('su-msg');
+if(!n||!realEmail(e)){m.textContent='Please use a real email. Temp mail is not allowed.';return;}
+if(p.length<6){m.textContent='Password must be at least 6 characters.';return;}
+m.textContent='Creating account...';
+const {error}=await sb.auth.signUp({email:e,password:p,options:{data:{business_name:n},emailRedirectTo:'https://naveed-kamran.github.io/'}});
+m.textContent=error?error.message:'Account created! Check your email and click the verification link to activate your account.';}
+async function login(){const e=document.getElementById('li-email').value,p=document.getElementById('li-pass').value,m=document.getElementById('li-msg');
+if(!realEmail(e)){m.textContent='Please use a real email.';return;}
+const {data,error}=await sb.auth.signInWithPassword({email:e,password:p});
+m.textContent=error?error.message:'Welcome back! You are logged in.';}
+async function googleLogin(){const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://naveed-kamran.github.io/'}});if(error)alert(error.message);}
+</script>
 </body>
 </html>
