@@ -126,7 +126,9 @@ async function googleLogin(){const {error}=await sb.auth.signInWithOAuth({provid
 <div style="display:flex;gap:8px;padding:10px;border-top:1px solid #eee"><input id="chatin" placeholder="Ask about price, demo, payment..." style="flex:1;padding:10px;border:1px solid #ddd;border-radius:10px" onkeydown="if(event.key==='Enter')sendChat()"><button class="btn" onclick="sendChat()">Send</button></div></div>
 <button onclick="toggleChat()" style="position:fixed;right:16px;bottom:16px;z-index:21;background:#fca311;border:0;border-radius:999px;padding:14px 18px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.2)">💬 Chat with us</button>
 <script>
-const rules=[
+const rules=[[['new website price','new website cost','price for new website','how much for a new website','website kitne','kitne ki'],'A brand new website is $50. It includes mobile design, menu/prices, map, hours, call and booking buttons, plus FREE logo, staff T-shirt and menu design. 50% advance ($25) to start, 50% ($25) after launch. First we make a free demo.'],
+[['redesign price','redesign cost','old website price'],'Website redesign is $35-$50 depending on size. Free logo, T-shirt and menu design included. 50% advance, 50% after launch.'],
+
 [['price','cost','charge','how much'],'Our website redesign is $35-$50 depending on your business. Free logo, staff T-shirt and menu design are included.'],
 [['demo','sample','free'],'Yes, we build a FREE demo homepage first. Send your current website link to naveedmalik5245@gmail.com or sign up on this page. You pay only if you like it.'],
 [['pay','payment','payoneer','advance'],'Payment is simple: 50% advance to start, 50% after your website is live. International clients can pay by Payoneer. Final files are delivered after final payment.'],
